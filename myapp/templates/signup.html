@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %} Registration {% endblock title %}
+
+{% block main %}
+
+{% for m in messages %}
+<small class="{% if m %} message_tag {% endif %}">{{ m }}</small>
+
+{% endfor %}
+
+{% load crispy_forms_tags %}
+<style>
+    .signup-form {
+        width: 50%;
+        margin: auto;
+    }
+</style>
+<form method="post" class="signup-form" novalidate>
+    {% csrf_token %} 
+    {% for fm in form %}
+       {{ fm|as_crispy_field }}
+    {% endfor %}
+    <small>Already have account? <a href="{% url 'signIn'%}">Log In </a></small><br>
+    <button class="btn btn-primary" type="submit">Submit</button>
+</form>
+
+ 
+{% endblock main %}
